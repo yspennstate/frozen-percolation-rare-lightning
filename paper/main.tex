@@ -69,7 +69,8 @@ clusters by lightning instead.
 $\lambda>0$. Let $(U_e)_{e\in E}$ be independent and uniform on $[0,1]$,
 and let the \emph{lightning times} $(\Lambda_v)_{v\in V}$ be independent exponential random variables
 with mean $\lambda^{-1}$, independent of the edge times. Every vertex is
-\emph{warm} at time $0$. At time $U_e$ the edge $e$ opens, provided that
+\emph{warm}, that is, not frozen, at time $0$, and every edge is
+\emph{closed} until it opens. At time $U_e$ the edge $e$ opens, provided that
 neither endvertex is frozen. At time $\Lambda_v$ every vertex of the open
 cluster of $v$ becomes frozen. Frozen vertices stay frozen and open edges
 stay open. We write $\tau_v$ for the time at which $v$ becomes frozen
@@ -81,37 +82,59 @@ no effect. We call the edge times and the lightning times the \emph{marks}.
 
 Ráth, Swart and Terpai consider graphs $G_n$ with $n$ vertices that
 converge locally to a limit graph, with rates satisfying
-$n^{-1}=o(\lambda_n)$ and $\lambda_n\to0$. They pose the following
+$n^{-1}=o(\lambda_n)$ and $\lambda_n\to0$, and pose the following
 problem~\cite[Problem~2]{RST21}: show that frozen percolation on the
 three-regular tree is the local weak limit of frozen percolation on a
-suitable sequence of finite graphs. They also observe
-that up to the critical time $p_c$ of the limit graph, open clusters
-grow as in ordinary percolation \cite[Section~1.7]{RST21}; for $\T$ the
-critical time is $1/2$. Let $C_s(v)$ be the cluster of $v$ in the graph
-of edges with $U_e\le s$. A vertex frozen at time $s$ has a struck vertex
-in $C_s(v)$, so $\PP(\tau_v\le t)\le\lambda\int_0^t\E|C_s(v)|\,\dd s$,
-and on graphs of maximum degree at most three
-$\E|C_s(v)|\le(1+s)/(1-2s)$. This bound is finite for $t<1/2$ and
-infinite at $t=1/2$: on $\T$ the expected cluster size equals
-$(1+s)/(1-2s)$, which is not integrable at $1/2$. Near the critical time
-we replace the expectation by the generating function $\psi$ of
-the total progeny of a critical Galton--Watson tree whose root has
+suitable sequence of finite graphs. They remark that up to the critical
+time $p_c$ of the limit graph open clusters grow as in ordinary
+percolation \cite[Section~1.7]{RST21}; for $\T$, $p_c=1/2$. Let $C_s(v)$
+be the cluster of $v$ in the graph of edges with $U_e\le s$. A vertex
+frozen at time $s$ has a struck vertex in $C_s(v)$. On graphs of maximum
+degree at most three, $|C_{1/2}(v)|$ is dominated by the total progeny
+$N$ of the critical Galton--Watson tree whose root has
 $\mathrm{Bin}(3,1/2)$ children and whose other vertices have
-$\mathrm{Bin}(2,1/2)$ children, given in
-\eqref{eq:A1} below. An upper bound of this kind does not show that its
-constant is attained. On $\T$, removing an edge at the root leaves a
-rooted binary tree, a \emph{branch}. The subtrees below a vertex are
-independent branches, and the freezing time of the root of a branch
-satisfies an exact recursive distributional equation of the kind
-surveyed by Aldous and Bandyopadhyay~\cite{AB05}. Written for the
-edges, it is the recursion of Aldous's process as given by Ráth, Swart
-and Terpai~\cite[Section~1.2]{RST21}, with the lightning time of the root
-of the branch added to the minimum. It reduces to a
-differential equation, and the logarithm that this equation produces at
-$t=1/2$ shows that the constant is attained.
+$\mathrm{Bin}(2,1/2)$ children, and with $\psi(z)=\E z^N$ this gives
+\[
+\PP(\tau_v\le\tfrac12)\le1-\psi\bigl(e^{-\lambda/2}\bigr)\le3\sqrt{\lambda/2}
+\]
+uniformly in the graph and the vertex. So if the graphs $G_n$ have
+maximum degree at most three and converge locally to $\T$, and
+$\lambda_n\to0$, the history on $[0,1/2]$ of each ball around a
+uniform vertex converges in law to that of Aldous's process, which on
+$[0,1/2]$ is ordinary percolation. The question is the size of the
+probability that a vertex freezes by the critical time. The first-moment
+bound $\PP(\tau_v\le t)\le\lambda\int_0^t\E|C_s(v)|\,\dd s$ is of order
+$\lambda$ for each $t<1/2$ but infinite at $t=1/2$: on $\T$,
+$\E|C_s(v)|=(1+s)/(1-2s)$ is not integrable at $1/2$. Using it up to
+$1/2-\varepsilon$ and the progeny bound
+$1-\psi(e^{-\lambda\varepsilon})\le3\sqrt{\lambda\varepsilon}$ on the last
+stretch, with $\varepsilon=\lambda/4$, gives
+\[
+\PP(\tau_v\le\tfrac12)\le\frac{3\lambda}{4}\log\frac1\lambda+O(\lambda).
+\]
+To see that $\frac34$ cannot be lowered we use the tree. Removing an edge
+at the root of $\T$ leaves a rooted binary tree, a \emph{branch}; the
+subtrees below a vertex are independent branches, and the freezing time
+$X$ of the root of a branch satisfies an exact recursive distributional
+equation of the kind surveyed by Aldous and Bandyopadhyay~\cite{AB05}.
+Written for the edges, it is the recursion of Aldous's process as given
+by Ráth, Swart and Terpai~\cite[Section~1.2]{RST21}, with the lightning
+time of the root of the branch added to the minimum. For
+$h(t)=e^{\lambda t}\bigl(1-\int_{[0,t]}s\,\dd\PP(X\le s)\bigr)^{-1}-1$ it
+becomes
+\[
+h'=\lambda\,\frac{(1+h)(1+h-t)}{1-2t+h},\qquad h(0)=0,\qquad
+\PP(\tau_o\le\tfrac12)=1-\frac{e^{\lambda}}{(1+h(1/2))^3}.
+\]
+As $\lambda\to0$ the denominator nearly vanishes at $t=1/2$, the integral
+of $1/(1-2t+h)$ over $[0,1/2]$ equals $\frac12\log(1/h(1/2))+o(1)$, and
+this logarithm gives
+\[
+\PP(\tau_o\le\tfrac12)=\frac{3\lambda}{4}\Bigl[\log\frac1\lambda-\log\log\frac1\lambda+\log4-\frac13+o(1)\Bigr].
+\]
 
-We make the observation of Ráth, Swart and Terpai quantitative and compute the first-order
-effect of the lightning before time $1/2$ on the tree. The first result
+We make the observation of Ráth, Swart and Terpai quantitative and compute the leading
+asymptotics of $\PP(\tau_o\le\frac12)$ on the tree as $\lambda\to0$. The first result
 is a bound that depends on the graph only through its maximum degree.
 
 \begin{theorem}\label{thm:A}
@@ -133,7 +156,8 @@ In particular, for $0<\lambda\le1$,
 
 The bound needs no assumption on $n\lambda$ and holds for every vertex,
 not only for a typical one. It gives the convergence of the process up to
-time $1/2$. For a finite graph $G$ and a vertex $o$ let $B_r(G,o)$ be the
+time $1/2$ with an error of order $\lambda_n\log(1/\lambda_n)$ for each
+vertex of the ball. For a finite graph $G$ and a vertex $o$ let $B_r(G,o)$ be the
 ball of radius $r$ around $o$, and let $\T_r$ be the ball of radius $r$
 in $\T$, which has $3\cdot2^r-2$ vertices. Up to time $1/2$, Aldous's
 process on $\T$ freezes nothing, since critical percolation on $\T$ has
@@ -186,16 +210,7 @@ and their vertices. The centred balls are not themselves a sequence
 converging locally to $\T$, since about half of their vertices are
 leaves; \eqref{eq:sharp} concerns the uniform bound only.
 
-The proof of Theorem~\ref{thm:C} rests on the exact recursion for the
-freezing time $X$ of the root of a branch (Section~\ref{sec:rec}). It
-reduces to the ordinary differential equation
-\[
-h'=\lambda\,\frac{(1+h)(1+h-t)}{1-2t+h},\qquad h(0)=0,
-\]
-on $[0,1/2]$, where $h$ is an explicit function of the law of $X$
-(Lemma~\ref{lem:ode}). As $\lambda\to0$ the denominator nearly
-vanishes at $t=1/2$, and the logarithmic singularity of the integral of
-$1/(1-2t+h)$ produces the term $\log(1/\lambda)$ (Section~\ref{sec:asym}).
+Theorem~\ref{thm:C} is proved in Sections~\ref{sec:rec} and~\ref{sec:asym}.
 
 \smallskip
 \noindent\textbf{Relation to other work.}
@@ -530,7 +545,7 @@ $o$ up to $1/2$ is determined by the marks on the cluster of $o$ in
 $E_{1/2}$ (Section~\ref{sec:A}). If this cluster does not reach distance
 $R$ from $o$, it is the same in $\T_R$ and in $\T$, and the two
 freezing times agree up to $1/2$. Let $q_k$ be the probability that
-critical binary branching with $\mathrm{Bin}(2,1/2)$ offspring survives
+the Galton--Watson tree with $\mathrm{Bin}(2,1/2)$ offspring survives
 $k$ generations. Then $q_0=1$ and $q_{k+1}=1-(1-q_k/2)^2=q_k-q_k^2/4$, so
 $1/q_{k+1}\ge1/q_k+1/4$ and $q_k\le4/(k+4)$. The cluster of $o$ reaches
 distance $R$ with probability at most $3\cdot\frac12 q_{R-1}\le
@@ -574,8 +589,8 @@ We solved \eqref{eq:ode} with an arbitrary-precision Taylor integrator
 (\texttt{mpmath.odefun}, 40 digits) for $\lambda=10^{-k}$,
 $k=3,4,6,8,10,12$, and evaluated \eqref{eq:exact}. Table~\ref{tab:num}
 lists $K(\lambda)=\PP(\tau_o\le\frac12)/(3\lambda/4)-(L-\log L)$, which
-by \eqref{eq:C1} tends to $\log4-\frac13=1.05296\ldots$. The convergence
-is slow, as expected from the error terms. Write
+by \eqref{eq:C1} tends to $\log4-\frac13=1.05296\ldots$.
+Write
 $\rho(\lambda)=4H/\lambda-\log(1/H)-1$ for the error in \eqref{eq:H1}. Using
 \eqref{eq:exact} and the definition of $\rho$ one finds
 \[
