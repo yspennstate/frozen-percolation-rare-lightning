@@ -32,7 +32,7 @@
 \keywords{frozen percolation, lightning, forest fire, three-regular tree, recursive distributional equation, local limit}
 
 \begin{abstract}
-In frozen percolation on a finite graph, edges open at independent
+In frozen percolation with lightning on a finite graph, edges open at independent
 uniform times, vertices are struck by lightning at rate $\lambda$, and a
 strike freezes the open cluster of the struck vertex. On graphs of
 maximum degree at most three, the probability that a given vertex is
@@ -58,7 +58,7 @@ Frozen percolation was introduced by Aldous~\cite{Ald00}. Edges of the
 three-regular tree $\T$ open at independent uniform times in $[0,1]$, and
 an open cluster freezes at the moment it becomes infinite, after which no
 edge touching it opens. Aldous constructed such a process on $\T$; we
-call it Aldous's process. Ráth, Swart and Terpai~\cite{RST21} showed
+call it Aldous's process. We fix a vertex $o$ of $\T$, the root. Ráth, Swart and Terpai~\cite{RST21} showed
 that whether an edge of $\T$ freezes in Aldous's process is not a
 function of the edge times, and they asked how the process arises from
 finite graphs. Infinite clusters do not exist on a finite graph, so they freeze
@@ -78,13 +78,14 @@ stay open. We write $\tau_v$ for the time at which $v$ becomes frozen
 \cite[Section~1.7]{RST21}, where $\lambda$ is called the lightning rate.
 Replacing the single time $\Lambda_v$ by the points of a Poisson process
 of rate $\lambda$ changes nothing, since strikes at frozen vertices have
-no effect. We call the edge times and the lightning times the \emph{marks}.
+no effect. We call the edge times and the lightning times the \emph{marks},
+and the process the \emph{$\lambda$-process} on $G$.
 
 Ráth, Swart and Terpai consider graphs $G_n$ with $n$ vertices that
 converge locally to a limit graph, with rates satisfying
 $n^{-1}=o(\lambda_n)$ and $\lambda_n\to0$, and pose the following
-problem~\cite[Problem~2]{RST21}: show that frozen percolation on the
-three-regular tree is the local weak limit of frozen percolation on a
+problem~\cite[Problem~2]{RST21}: show that Aldous's process on the
+three-regular tree is the local weak limit of the $\lambda_n$-processes on a
 suitable sequence of finite graphs. They remark that up to the critical
 time $p_c$ of the limit graph open clusters grow as in ordinary
 percolation \cite[Section~1.7]{RST21}; for $\T$, $p_c=1/2$. Let $C_s(v)$
@@ -113,7 +114,7 @@ stretch, with $\varepsilon=\lambda/4$, gives
 \PP(\tau_v\le\tfrac12)\le\frac{3\lambda}{4}\log\frac1\lambda+O(\lambda).
 \]
 To see that $\frac34$ cannot be lowered we use the tree. Removing an edge
-at the root of $\T$ leaves a rooted binary tree, a \emph{branch}; the
+at the root $o$ of $\T$ leaves a rooted binary tree, a \emph{branch}; the
 subtrees below a vertex are independent branches, and the freezing time
 $X$ of the root of a branch satisfies an exact recursive distributional
 equation of the kind surveyed by Aldous and Bandyopadhyay~\cite{AB05}.
@@ -157,8 +158,8 @@ In particular, for $0<\lambda\le1$,
 The bound needs no assumption on $n\lambda$ and holds for every vertex,
 not only for a typical one. It gives the convergence of the process up to
 time $1/2$ with an error of order $\lambda_n\log(1/\lambda_n)$ for each
-vertex of the ball. For a finite graph $G$ and a vertex $o$ let $B_r(G,o)$ be the
-ball of radius $r$ around $o$, and let $\T_r$ be the ball of radius $r$
+vertex of the ball. For a finite graph $G$ and a vertex $u$ let $B_r(G,u)$ be the
+ball of radius $r$ around $u$, and let $\T_r$ be the ball of radius $r$
 in $\T$, which has $3\cdot2^r-2$ vertices. Up to time $1/2$, Aldous's
 process on $\T$ freezes nothing, since critical percolation on $\T$ has
 no infinite cluster; every edge $e$ is open from time $U_e$ on.
@@ -167,8 +168,8 @@ no infinite cluster; every edge $e$ is open from time $U_e$ on.
 Let $G_n$ be finite graphs of maximum degree at most three, let $o_n$ be
 a uniformly chosen vertex of $G_n$, and for $r\ge1$ let
 $b_n(r)=\PP(B_r(G_n,o_n)\not\cong\T_r)$. Let $\lambda_n\in(0,1]$. For
-every $r\ge1$ there is a coupling of the frozen percolation process on $G_n$ with rate
-$\lambda_n$, rooted at $o_n$, with Aldous's process on $\T$, under which,
+every $r\ge1$ there is a coupling of the $\lambda_n$-process on $G_n$,
+rooted at $o_n$, with Aldous's process on $\T$, under which,
 outside an event of probability at most
 \begin{equation}\label{eq:B1}
 b_n(r)+(3\cdot2^r-2)\,\beta(\lambda_n),
@@ -185,12 +186,13 @@ $[0,1/2]$ the limit is ordinary percolation.
 
 Theorem~\ref{thm:A} and Corollary~\ref{cor:B} are proved in
 Section~\ref{sec:A}. The main result shows that the order
-$\lambda\log(1/\lambda)$ and the constant $3/4$ are correct. The process
-on $\T$ up to time $1/2$ is defined at the end of Section~\ref{sec:A}.
+$\lambda\log(1/\lambda)$ and the constant $3/4$ are correct. The
+$\lambda$-process on $\T$ up to time $1/2$ is constructed in
+Remark~\ref{rem:tree} in Section~\ref{sec:A}.
 
 \begin{theorem}\label{thm:C}
 Let $o$ be the root of the three-regular tree $\T$ and $L=\log(1/\lambda)$.
-For the frozen percolation process with lightning rate $\lambda$ on $\T$,
+For the $\lambda$-process on $\T$ up to time $1/2$ (Remark~\ref{rem:tree}),
 as $\lambda\downarrow0$,
 \begin{equation}\label{eq:C1}
 \PP(\tau_o\le\tfrac12)=\frac{3\lambda}{4}\Bigl[L-\log L+\log4-\frac13+o(1)\Bigr].
@@ -329,13 +331,15 @@ $1-\psi(e^{-\lambda^2/4})\le3\lambda/2$, and the first term of
 Adding gives \eqref{eq:A2}.
 \end{proof}
 
+\begin{remark}\label{rem:tree}
 The same argument applies to an infinite graph of maximum degree at most three.
 By Lemma~\ref{lem:cluster} all clusters of $(V,E_{1/2})$ are finite
 almost surely. Vertices in different clusters of $E_{1/2}$ do not
-interact before time $1/2$, so the process up to time $1/2$ is defined by
+interact before time $1/2$, so the $\lambda$-process up to time $1/2$ is defined by
 running it on each of these finite clusters, and \eqref{eq:A1} and
-\eqref{eq:A2} hold for it. This is the process on $\T$ used in
+\eqref{eq:A2} hold for it. This is the $\lambda$-process on $\T$ used in
 Theorem~\ref{thm:C}.
+\end{remark}
 
 \begin{proof}[Proof of Corollary~\ref{cor:B}]
 On the event $B_r(G_n,o_n)\cong\T_r$, fix an isomorphism and use the same
@@ -372,9 +376,9 @@ $Y=\infty$ otherwise, and define $Y_1,Y_2$ in the same way from
 $X_1,U_1$ and $X_2,U_2$. Then Lemma~\ref{lem:rec} reads
 $Y=\gamma[U_0]\bigl(\min(\Lambda_w,Y_1,Y_2)\bigr)$, where
 $\gamma[u](x)=x$ if $x>u$ and $\gamma[u](x)=\infty$ otherwise. Without
-the term $\Lambda_w$ this is the recursion of Aldous's process on the
-oriented binary tree, as Ráth, Swart and Terpai write
-it~\cite[Section~1.2]{RST21}; the lightning enters only as a third term
+the term $\Lambda_w$ this is the recursion of Aldous's process on a
+branch (the oriented binary tree of~\cite{RST21}), as Ráth, Swart and
+Terpai write it~\cite[Section~1.2]{RST21}; the lightning enters only as a third term
 of the minimum.
 
 \begin{proof}
@@ -471,7 +475,7 @@ graphs with cycles.
 \section{Proof of Theorem~\ref{thm:C}}\label{sec:asym}
 
 Constants $C$ below do not depend on $\lambda$, and statements hold for
-all sufficiently small $\lambda$. By Theorem~\ref{thm:A} for $\T$ and by
+all sufficiently small $\lambda$. By Theorem~\ref{thm:A} for $\T$ (Remark~\ref{rem:tree}) and by
 \eqref{eq:exact}, $H\to0$ as $\lambda\to0$; we may assume $H\le1$. Put
 \[
 D(t)=1-2t+h(t),\qquad I=\int_0^{1/2}\frac{\dd t}{D(t)}.
@@ -609,9 +613,9 @@ K(\lambda)-\Bigl(\log4-\frac13\Bigr)
 =\rho(\lambda)-\log\frac{4H}{\lambda L}+O(\lambda L^2).
 \]
 The difference between the third and fourth columns of Table~\ref{tab:num}
-is the term $O(\lambda L^2)$; it equals $2.1\cdot10^{-2}$, $3.6\cdot10^{-3}$
-and $8\cdot10^{-5}$ for $\lambda=10^{-3},10^{-4},10^{-6}$ and is below
-$10^{-5}$ for $\lambda\le10^{-8}$. The
+is the term $O(\lambda L^2)$; it equals $-2.1\cdot10^{-2}$, $-3.6\cdot10^{-3}$
+and $-8\cdot10^{-5}$ for $\lambda=10^{-3},10^{-4},10^{-6}$ and is below
+$10^{-5}$ in absolute value for $\lambda\le10^{-8}$. The
 product $L\,\rho(\lambda)$ stays near $1.05$, so $\rho(\lambda)$ decays like
 $1/L$, and $\log(4H/(\lambda L))$ is of order $(\log L)/L$; this is the
 rate at which $K(\lambda)$ approaches its limit.
