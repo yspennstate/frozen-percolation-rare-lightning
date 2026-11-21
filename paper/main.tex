@@ -72,7 +72,7 @@ and let the \emph{lightning times} $(\Lambda_v)_{v\in V}$ be independent exponen
 with mean $\lambda^{-1}$, independent of the edge times. Every vertex is
 \emph{warm}, that is, not frozen, at time $0$, and every edge is
 \emph{closed} until it opens. At time $U_e$ the edge $e$ opens, provided that
-neither endvertex is frozen. At time $\Lambda_v$ every vertex of the open
+neither endpoint is frozen. At time $\Lambda_v$ every vertex of the open
 cluster of $v$ becomes frozen. Frozen vertices stay frozen and open edges
 stay open. We write $\tau_v$ for the time at which $v$ becomes frozen
 ($\tau_v=\infty$ if it never does). This is the finite-graph model of
@@ -95,7 +95,8 @@ frozen at time $s$ has a struck vertex in $C_s(v)$. On graphs of maximum
 degree at most three, $|C_{1/2}(v)|$ is dominated by the total progeny
 $N$ of the critical Galton--Watson tree whose root has
 $\mathrm{Bin}(3,1/2)$ children and whose other vertices have
-$\mathrm{Bin}(2,1/2)$ children, and with $\psi(z)=\E z^N$ this gives
+$\mathrm{Bin}(2,1/2)$ children, and with $\psi$ the generating function
+of $N$, given explicitly in \eqref{eq:A1}, this gives
 \[
 \PP(\tau_v\le\tfrac12)\le1-\psi\bigl(e^{-\lambda/2}\bigr)\le3\sqrt{\lambda/2}
 \]
@@ -135,10 +136,9 @@ this logarithm gives
 \PP(\tau_o\le\tfrac12)=\frac{3\lambda}{4}\Bigl[\log\frac1\lambda-\log\log\frac1\lambda+\log4-\frac13+o(1)\Bigr].
 \]
 
-The bound of order $\lambda\log(1/\lambda)$ replaces the order $\sqrt{\lambda}$ of the
-progeny bound, and on the tree we compute the leading
-asymptotics of $\PP(\tau_o\le\frac12)$ on the tree as $\lambda\to0$. The first result
-is a bound that depends on the graph only through its maximum degree.
+Theorem~\ref{thm:A} states the upper bound with explicit constants; it
+depends on the graph only through its maximum degree.
+Theorem~\ref{thm:C} gives the expansion on $\T$.
 
 \begin{theorem}\label{thm:A}
 Let $G$ be a finite graph of maximum degree at most three, let $v$ be a
@@ -187,8 +187,9 @@ $[0,1/2]$ the limit is ordinary percolation.
 \end{corollary}
 
 Theorem~\ref{thm:A} and Corollary~\ref{cor:B} are proved in
-Section~\ref{sec:A}. The main result shows that the order
-$\lambda\log(1/\lambda)$ and the constant $3/4$ are correct. The
+Section~\ref{sec:A}. Theorem~\ref{thm:C}, with
+Section~\ref{sec:sharp}, shows that the constant $3/4$ in
+\eqref{eq:A2} cannot be lowered. The
 $\lambda$-process on $\T$ up to time $1/2$ is constructed in
 Remark~\ref{rem:tree} in Section~\ref{sec:A}.
 
