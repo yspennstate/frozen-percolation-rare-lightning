@@ -38,11 +38,12 @@ strike freezes the open cluster of the struck vertex. On graphs of
 maximum degree at most three, the probability that a given vertex is
 frozen by time $1/2$, the critical time of the three-regular tree, is at
 most
-$\frac34\lambda\log(1/\lambda)+O(\lambda)$, uniformly in the graph. So
-along such graphs converging locally to the three-regular tree with
-$\lambda_n\to0$, the process on $[0,1/2]$ converges to Aldous's frozen
-percolation on the tree, where clusters freeze on becoming infinite,
-none before time $1/2$. On the tree itself, an exact recursion for the
+$\frac34\lambda\log(1/\lambda)+O(\lambda)$, uniformly in the graph. This
+improves the bound $3\sqrt{\lambda/2}$ given by comparison with critical
+percolation, and gives a rate for the convergence on $[0,1/2]$, along
+such graphs converging locally to the three-regular tree with
+$\lambda_n\to0$, to Aldous's frozen percolation on the tree, where
+clusters freeze on becoming infinite, none before time $1/2$. On the tree itself, an exact recursion for the
 freezing time shows that the root is frozen by time $1/2$ with
 probability
 $\frac34\lambda[\log(1/\lambda)-\log\log(1/\lambda)+\log4-\frac13+o(1)]$,
@@ -134,7 +135,8 @@ this logarithm gives
 \PP(\tau_o\le\tfrac12)=\frac{3\lambda}{4}\Bigl[\log\frac1\lambda-\log\log\frac1\lambda+\log4-\frac13+o(1)\Bigr].
 \]
 
-We make the observation of Ráth, Swart and Terpai quantitative and compute the leading
+The bound of order $\lambda\log(1/\lambda)$ replaces the order $\sqrt{\lambda}$ of the
+progeny bound, and on the tree we compute the leading
 asymptotics of $\PP(\tau_o\le\frac12)$ on the tree as $\lambda\to0$. The first result
 is a bound that depends on the graph only through its maximum degree.
 
@@ -681,8 +683,8 @@ the content of the paper and for decisions concerning its dissemination.
 
 \section*{Data and code availability}
 
-The script \texttt{residual\_check.py} and its output are available at
-\url{https://github.com/yspennstate/frozen-percolation-rare-lightning}.
+The script \texttt{residual\_check.py}, which computes Table~\ref{tab:num}, and its output are available at
+\url{https://github.com/yspennstate/frozen-percolation-rare-lightning/tree/726e652fc16d0fc5b83adb8392bd81af1140e719/code}.
 
 \begin{thebibliography}{99}
 
@@ -726,7 +728,7 @@ self-organized criticality}, Electron. J. Probab. \textbf{14} (2009),
 \bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain}, public repository, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/8c9a6bd478c4ec4082347151b7ae16db50c917dd}.
 
 \bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026, doi:10.5281/zenodo.24150837,
-\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}.
+\url{https://github.com/yspennstate/math-brain-public/tree/8c9a6bd478c4ec4082347151b7ae16db50c917dd/papers/math-brain-2026-10-24}.
 
 \bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026, \url{https://github.com/yspennstate/brain-framework-public/tree/5629e644cdd510173ae97e9aa92642dabd22dc57}.
 
