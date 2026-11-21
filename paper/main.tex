@@ -224,7 +224,18 @@ the corresponding probability in Aldous's process, and so does the
 probability that this cluster is frozen~\cite[Theorem~1]{BKN12}. Corollary~\ref{cor:B} differs in three ways: it
 concerns finite graphs converging to $\T$ rather than the tree itself,
 clusters freeze by lightning rather than at a size threshold, and it
-covers only times up to $1/2$. On the complete graph, frozen
+covers only times up to $1/2$. Graf~\cite{Gra14} runs the forest fire
+model, in which vacant vertices become occupied at rate one and lightning
+empties the occupied cluster it strikes, on the balls of radius $n$ of a
+regular rooted tree, with a lightning rate that decays exponentially in
+$n$ at a speed tuned to a supercritical time $\tau$. He shows that as
+$n\to\infty$ this process converges on $[0,\tau+\varepsilon]$ to a
+dynamic version of self-destructive percolation on the
+tree~\cite[Theorem~1 and Corollary~1]{Gra14}. Corollary~\ref{cor:B} has a
+different limit, Aldous's process rather than self-destructive
+percolation; it allows any finite graphs of maximum degree three that
+converge locally to $\T$ and any $\lambda_n\to0$; and it stops at the
+critical time. On the complete graph, frozen
 percolation was introduced by Ráth~\cite{Rat09}, and the related forest fire model by
 Ráth and Tóth~\cite{RT09}. Ráth, Szőke and Yeo~\cite{RSY26} study the
 complete graph with lightning rate $\lambda_n$, where struck components
@@ -685,6 +696,10 @@ distributional equations}, Ann. Appl. Probab. \textbf{15} (2005),
 J.~van den Berg, D.~Kiss and P.~Nolin, \emph{A percolation process on the
 binary tree where large finite clusters are frozen}, Electron. Commun.
 Probab. \textbf{17} (2012), no.~2, 1--11, doi:10.1214/ECP.v17-1694.
+
+\bibitem{Gra14}
+R.~Graf, \emph{Self-destructive percolation as a limit of forest-fire
+models on regular rooted trees}, preprint, 2014, arXiv:1404.0325.
 
 \bibitem{Rat09}
 B.~Ráth, \emph{Mean field frozen percolation}, J. Stat. Phys.
