@@ -604,6 +604,24 @@ in \eqref{eq:C1}.
 
 \section{Numerical computation of the freezing probability}\label{sec:num}
 
+\begin{table}[!ht]
+\centering
+\begin{tabular}{rcccc}
+\toprule
+$\lambda$ & $K(\lambda)$ & $K(\lambda)-\log4+\frac13$ & $\rho(\lambda)-\log\frac{4H}{\lambda L}$ & $L\,\rho(\lambda)$\\
+\midrule
+$10^{-3}$ & $1.11663$ & $0.06367$ & $0.08455$ & $1.1023$\\
+$10^{-4}$ & $1.13639$ & $0.08343$ & $0.08702$ & $1.0511$\\
+$10^{-6}$ & $1.14003$ & $0.08706$ & $0.08714$ & $1.0508$\\
+$10^{-8}$ & $1.13468$ & $0.08172$ & $0.08172$ & $1.0544$\\
+$10^{-10}$ & $1.12848$ & $0.07552$ & $0.07552$ & $1.0539$\\
+$10^{-12}$ & $1.12276$ & $0.06980$ & $0.06980$ & $1.0520$\\
+\bottomrule
+\end{tabular}
+\caption{The quantity $K(\lambda)$, which tends to $\log4-\frac13$, computed from the differential equation \eqref{eq:ode}.}
+\label{tab:num}
+\end{table}
+
 We solved \eqref{eq:ode} with an arbitrary-precision Taylor integrator
 (\texttt{mpmath.odefun}, 40 digits) for $\lambda=10^{-k}$,
 $k=3,4,6,8,10,12$, and evaluated \eqref{eq:exact}. Table~\ref{tab:num}
@@ -624,25 +642,6 @@ product $L\,\rho(\lambda)$ stays near $1.05$, so $\rho(\lambda)$ decays like
 $1/L$, and $\log(4H/(\lambda L))$ is of order $(\log L)/L$; this is the
 rate at which $K(\lambda)$ approaches its limit.
 
-\begin{table}[!ht]
-\centering
-\begin{tabular}{rcccc}
-\toprule
-$\lambda$ & $K(\lambda)$ & $K(\lambda)-\log4+\frac13$ & $\rho(\lambda)-\log\frac{4H}{\lambda L}$ & $L\,\rho(\lambda)$\\
-\midrule
-$10^{-3}$ & $1.11663$ & $0.06367$ & $0.08455$ & $1.1023$\\
-$10^{-4}$ & $1.13639$ & $0.08343$ & $0.08702$ & $1.0511$\\
-$10^{-6}$ & $1.14003$ & $0.08706$ & $0.08714$ & $1.0508$\\
-$10^{-8}$ & $1.13468$ & $0.08172$ & $0.08172$ & $1.0544$\\
-$10^{-10}$ & $1.12848$ & $0.07552$ & $0.07552$ & $1.0539$\\
-$10^{-12}$ & $1.12276$ & $0.06980$ & $0.06980$ & $1.0520$\\
-\bottomrule
-\end{tabular}
-\caption{The quantity $K(\lambda)$, which tends to $\log4-\frac13$, computed from the differential equation \eqref{eq:ode}.}
-\label{tab:num}
-\end{table}
-
-\clearpage
 \section*{Acknowledgments and funding}
 
 The research presented in this paper was supported by the European
