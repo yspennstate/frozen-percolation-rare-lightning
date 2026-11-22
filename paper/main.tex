@@ -40,10 +40,11 @@ frozen by time $1/2$, the critical time of the three-regular tree, is at
 most
 $\frac34\lambda\log(1/\lambda)+O(\lambda)$, uniformly in the graph. This
 improves the bound $3\sqrt{\lambda/2}$ given by comparison with critical
-percolation, and gives a rate for the convergence on $[0,1/2]$, along
-such graphs converging locally to the three-regular tree with
-$\lambda_n\to0$, to Aldous's frozen percolation on the tree, where
-clusters freeze on becoming infinite, none before time $1/2$. On the tree itself, an exact recursion for the
+percolation. It also gives a rate for the convergence on $[0,1/2]$ to
+Aldous's frozen percolation on the tree, along such graphs converging
+locally to the three-regular tree with $\lambda_n\to0$. In Aldous's
+process clusters freeze on becoming infinite, and none freezes before
+time $1/2$. On the tree itself, an exact recursion for the
 freezing time shows that the root is frozen by time $1/2$ with
 probability
 $\frac34\lambda[\log(1/\lambda)-\log\log(1/\lambda)+\log4-\frac13+o(1)]$,
@@ -477,8 +478,8 @@ graphs with cycles.
 
 \section{Proof of Theorem~\ref{thm:C}}\label{sec:asym}
 
-Constants $C$ below do not depend on $\lambda$, and statements hold for
-all sufficiently small $\lambda$. By Theorem~\ref{thm:A} for $\T$ (Remark~\ref{rem:tree}) and by
+Constants $C$ below do not depend on $\lambda$ and may change from line
+to line, and statements hold for all sufficiently small $\lambda$. By Theorem~\ref{thm:A} for $\T$ (Remark~\ref{rem:tree}) and by
 \eqref{eq:exact}, $H\to0$ as $\lambda\to0$; we may assume $H\le1$. Put
 \[
 D(t)=1-2t+h(t),\qquad I=\int_0^{1/2}\frac{\dd t}{D(t)}.
@@ -601,7 +602,7 @@ integrable at $1/2$, which is the source of the factor $\log(1/\lambda)$
 in \eqref{eq:C1}.
 \end{remark}
 
-\section{Numerical values of the term $\log4-\frac13$}\label{sec:num}
+\section{Numerical computation of the freezing probability}\label{sec:num}
 
 We solved \eqref{eq:ode} with an arbitrary-precision Taylor integrator
 (\texttt{mpmath.odefun}, 40 digits) for $\lambda=10^{-k}$,
@@ -623,7 +624,7 @@ product $L\,\rho(\lambda)$ stays near $1.05$, so $\rho(\lambda)$ decays like
 $1/L$, and $\log(4H/(\lambda L))$ is of order $(\log L)/L$; this is the
 rate at which $K(\lambda)$ approaches its limit.
 
-\begin{table}[ht]
+\begin{table}[!ht]
 \centering
 \begin{tabular}{rcccc}
 \toprule
@@ -641,6 +642,7 @@ $10^{-12}$ & $1.12276$ & $0.06980$ & $0.06980$ & $1.0520$\\
 \label{tab:num}
 \end{table}
 
+\clearpage
 \section*{Acknowledgments and funding}
 
 The research presented in this paper was supported by the European
