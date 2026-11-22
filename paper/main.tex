@@ -368,7 +368,7 @@ the children of $w$, let $X_1,X_2$ be their freezing times in their
 own branches, and let $U_1,U_2$ be the times of the edges $ww_1,ww_2$.
 
 \begin{lemma}\label{lem:rec}
-Almost surely, $X=\min\bigl(\Lambda_w,\ \{X_i:\ U_i<X_i\}\bigr)$, where
+Almost surely, $X=\min\bigl(\{\Lambda_w\}\cup\{X_i:\ U_i<X_i\}\bigr)$, where
 the minimum of an empty set is $\infty$ and values beyond $1/2$ are
 replaced by $\infty$ on both sides. The variables $X_1,X_2,U_1,U_2,
 \Lambda_w$ are independent and $X_1,X_2$ have the law of $X$. The same
@@ -383,7 +383,8 @@ $\gamma[u](x)=x$ if $x>u$ and $\gamma[u](x)=\infty$ otherwise. Without
 the term $\Lambda_w$ this is the recursion of Aldous's process on a
 branch (the oriented binary tree of~\cite{RST21}), as Ráth, Swart and
 Terpai write it~\cite[Section~1.2]{RST21}; the lightning enters only as a third term
-of the minimum.
+of the minimum. The variables $Y,Y_1,Y_2$ serve only this comparison; the
+proofs below use Lemma~\ref{lem:rec} directly.
 
 \begin{proof}
 First let the branch be a finite tree; all event times are distinct
@@ -561,7 +562,7 @@ The upper bound $\limsup\le3/4$ is \eqref{eq:A2}. For the lower bound,
 take the root $o$ of $\T$ as the centre of the ball $\T_R$
 and use the same marks on $\T_R$ as on $\T$. The freezing time of
 $o$ up to $1/2$ is determined by the marks on the cluster of $o$ in
-$E_{1/2}$ (Section~\ref{sec:A}). If this cluster does not reach distance
+$E_{1/2}$ (Section~\ref{sec:A}). If this cluster contains no vertex at distance
 $R$ from $o$, it is the same in $\T_R$ and in $\T$, and the two
 freezing times agree up to $1/2$. Let $q_k$ be the probability that
 the Galton--Watson tree with $\mathrm{Bin}(2,1/2)$ offspring survives
@@ -640,7 +641,10 @@ and $-8\cdot10^{-5}$ for $\lambda=10^{-3},10^{-4},10^{-6}$ and is below
 $10^{-5}$ in absolute value for $\lambda\le10^{-8}$. The
 product $L\,\rho(\lambda)$ stays near $1.05$, so $\rho(\lambda)$ decays like
 $1/L$, and $\log(4H/(\lambda L))$ is of order $(\log L)/L$; this is the
-rate at which $K(\lambda)$ approaches its limit.
+rate at which $K(\lambda)$ approaches its limit. At $\lambda=10^{-12}$
+the third column is still $0.07$, so the table shows this slow rate and
+does not by itself confirm the value $\log4-\frac13$, which comes from
+the proof of Theorem~\ref{thm:C}.
 
 \section*{Acknowledgments and funding}
 
@@ -680,7 +684,8 @@ and Terpai write it~\cite{RST21}. Recursive distributional equations of the kind
 used in Section~\ref{sec:rec} are surveyed by Aldous and
 Bandyopadhyay~\cite{AB05}, and the complete-graph model with lightning
 and its window curve, which Theorem~\ref{thm:C} parallels, are due to
-Ráth, Szőke and Yeo~\cite{RSY26}. These results are theirs. The author directed the work and is responsible for
+Ráth, Szőke and Yeo~\cite{RSY26}. Theorems~\ref{thm:A} and~\ref{thm:C}
+and Corollary~\ref{cor:B} are new. The author directed the work and is responsible for
 the content of the paper and for decisions concerning its dissemination.
 
 \section*{Data and code availability}
@@ -707,7 +712,9 @@ Probab. \textbf{17} (2012), no.~2, 1--11, doi:10.1214/ECP.v17-1694.
 
 \bibitem{Gra14}
 R.~Graf, \emph{Self-destructive percolation as a limit of forest-fire
-models on regular rooted trees}, preprint, 2014, arXiv:1404.0325.
+models on regular rooted trees}, Random Structures Algorithms
+\textbf{50} (2017), 86--113; arXiv:1404.0325 (theorem numbers here refer
+to the arXiv version).
 
 \bibitem{Rat09}
 B.~Ráth, \emph{Mean field frozen percolation}, J. Stat. Phys.
