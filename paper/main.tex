@@ -369,8 +369,7 @@ own branches, and let $U_1,U_2$ be the times of the edges $ww_1,ww_2$.
 
 \begin{lemma}\label{lem:rec}
 Almost surely, $X=\min\bigl(\{\Lambda_w\}\cup\{X_i:\ U_i<X_i\}\bigr)$, where
-the minimum of an empty set is $\infty$ and values beyond $1/2$ are
-replaced by $\infty$ on both sides. The variables $X_1,X_2,U_1,U_2,
+values beyond $1/2$ are replaced by $\infty$ on both sides. The variables $X_1,X_2,U_1,U_2,
 \Lambda_w$ are independent and $X_1,X_2$ have the law of $X$. The same
 holds for the root $o$ with three children in place of two.
 \end{lemma}
@@ -388,7 +387,7 @@ proofs below use Lemma~\ref{lem:rec} directly.
 
 \begin{proof}
 First let the branch be a finite tree; all event times are distinct
-almost surely. Write $\sigma=\min(\Lambda_w,\{X_i:U_i<X_i\})$.
+almost surely. Write $\sigma=\min\bigl(\{\Lambda_w\}\cup\{X_i:U_i<X_i\}\bigr)$.
 
 Up to the freezing time of $w$, each child branch evolves as it
 does alone. Indeed, an edge of branch $i$ opens or not according to the
