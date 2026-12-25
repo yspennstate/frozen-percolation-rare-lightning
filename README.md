@@ -1,5 +1,7 @@
 # Frozen Percolation with Rare Lightning up to the Critical Time
 
+Zenodo: [doi:10.5281/zenodo.24432030](https://doi.org/10.5281/zenodo.24432030) (all versions).
+
 Yitzchak Shmalo
 
 The paper and the code for its numerical section.
